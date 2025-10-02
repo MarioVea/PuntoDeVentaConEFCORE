@@ -16,7 +16,7 @@ public class SqliteDbContext : DbContext
         // Obtener el directorio base donde está el ejecutable
         var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
         var dbDirectory = Path.Combine(baseDirectory, "Db");
-        
+
         // Crear el directorio si no existe
         if (!Directory.Exists(dbDirectory))
         {

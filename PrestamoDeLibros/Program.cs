@@ -9,6 +9,8 @@ Database First (cuando la base de datos ya existe)
 Libros, Autores, Usuarios, Prestamos, Editoriales, Categorias, Ejemplares
 */
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualBasic;
 using PrestamoDeLibros;
 
@@ -16,8 +18,8 @@ var db = new SqliteDbContext();
 // db.Database.EnsureDeleted();
 db.Database.EnsureCreated();
 
-// CrearEditoriales(db);
-// CrearAutores(db);
+//CrearEditoriales(db);
+//CrearAutores(db);
 // DDL: Data Definition Language (CREATE, ALTER, DROP)
 // DML: Data Manipulation Language (SELECT, INSERT, DELETE, UPDATE)
 
@@ -25,7 +27,46 @@ db.Database.EnsureCreated();
 // if (editorial is not null)
 //     System.Console.WriteLine(editorial.Nombre);
 
-GuardarLibroDeAlfredoWayne(db);
+//GuardarLibroDeAlfredoWayne(db);
+
+
+MostrarTodosLosLibrosConNombreDeEditorial(db);
+
+void MostrarTodosLosLibrosConNombreDeEditorial(SqliteDbContext db)
+{
+    var libros = db.Libros
+                    .Include(l => l.Editorial)
+                    .ToList();// INNER JOIN Editoriales ON ...
+
+    foreach (var l in libros)
+    {
+        Console.WriteLine($"Libro: {l.Título} , Editorial: {l.Editorial.Nombre}");
+    }
+}
+
+EliminarLibroPorId(db, libroId: 16);
+
+void EliminarLibroPorId(SqliteDbContext db, int libroId)
+{
+    var Libro = BuscarLibroPorId(db, libroId);
+    if (Libro is not null)
+    {
+        db.Libros.Remove(Libro);
+        db.SaveChanges();
+        Console.WriteLine("Libro eliminado correctamente");
+    }
+    else
+    {
+        Console.WriteLine("El libro que se intenta borrar no existe");
+    }
+}
+
+BuscarLibroPorId(db,libroId:1);
+
+Libro? BuscarLibroPorId(SqliteDbContext db, int libroId)
+{
+    return db.Libros.Find(libroId);
+}
 
 static void GuardarLibroDeAlfredoWayne(SqliteDbContext db)
 {
@@ -78,3 +119,40 @@ static void CrearAutores(SqliteDbContext db)
     db.Autores.AddRange(new List<Autor> { autor1, autor2, autor3 });
     db.SaveChanges();
 }
+
+
+
+void ActualizarSinopsisDeUnLibro(SqliteDbContext db,string titulo,string sinopsis)
+{
+    var libro = BuscarLibroPorTitulo(db, titulo: titulo);
+    if (libro is not null)
+    {
+        libro.Sinópsis = sinopsis;
+        db.SaveChanges();
+        Console.WriteLine("Sinopsis actualizada correctamente");
+    }
+}
+
+//ActualizarSinopsisDeUnLibro(db,"guasón","ya we");
+
+static Libro? BuscarLibroPorTitulo(SqliteDbContext db, string titulo)
+{
+    return db.Libros.Where(l => l.Título.Contains(titulo)).FirstOrDefault();
+}
+
+
+
+void AgregarTresLibrosMas()
+{
+    var libros = new List<Libro>
+    {
+        new Libro{Título = "Uno",EditorialId = 1,Sinópsis = "...",Edición = 2000},
+        new Libro{Título = "Dos",EditorialId = 1,Sinópsis = "...",Edición = 2001},
+        new Libro{Título = "Tres",EditorialId = 1,Sinópsis = "...",Edición = 2002}
+    };
+    db.Libros.AddRange(libros);
+    db.SaveChanges();
+    Console.WriteLine("Libros guardados correctamente");
+}
+
+//AgregarTresLibrosMas();

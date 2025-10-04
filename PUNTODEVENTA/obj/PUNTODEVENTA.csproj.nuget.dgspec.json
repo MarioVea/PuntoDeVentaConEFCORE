@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\DesarrolloWeb2\\a25e26-dw2-biblioteca\\PUNTODEVENTA\\PUNTODEVENTA.csproj": {}
+    "C:\\DesarrolloWeb2\\Biblioteca\\PUNTODEVENTA\\PUNTODEVENTA.csproj": {}
   },
   "projects": {
-    "C:\\DesarrolloWeb2\\a25e26-dw2-biblioteca\\PUNTODEVENTA\\PUNTODEVENTA.csproj": {
+    "C:\\DesarrolloWeb2\\Biblioteca\\PUNTODEVENTA\\PUNTODEVENTA.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\DesarrolloWeb2\\a25e26-dw2-biblioteca\\PUNTODEVENTA\\PUNTODEVENTA.csproj",
+        "projectUniqueName": "C:\\DesarrolloWeb2\\Biblioteca\\PUNTODEVENTA\\PUNTODEVENTA.csproj",
         "projectName": "PUNTODEVENTA",
-        "projectPath": "C:\\DesarrolloWeb2\\a25e26-dw2-biblioteca\\PUNTODEVENTA\\PUNTODEVENTA.csproj",
+        "projectPath": "C:\\DesarrolloWeb2\\Biblioteca\\PUNTODEVENTA\\PUNTODEVENTA.csproj",
         "packagesPath": "C:\\Users\\mario\\.nuget\\packages\\",
-        "outputPath": "C:\\DesarrolloWeb2\\a25e26-dw2-biblioteca\\PUNTODEVENTA\\obj\\",
+        "outputPath": "C:\\DesarrolloWeb2\\Biblioteca\\PUNTODEVENTA\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -43,8 +43,7 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "10.0.100"
+        }
       },
       "frameworks": {
         "net8.0": {
@@ -71,7 +70,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100-rc.1.25451.107/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.414/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

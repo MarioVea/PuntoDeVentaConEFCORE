@@ -21,3 +21,6 @@ select * from Editoriales
 select l.*,e.Nombre from libros l
 inner join
 editoriales e on l.EditorialId = e.Id
+
+
+select count(*) Cantidad_Registros from LibrosAutores;

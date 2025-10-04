@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ow0kEXTn05g=",
+  "dgSpecHash": "vvWXQyMVTS0=",
   "success": true,
-  "projectFilePath": "C:\\DesarrolloWeb2\\a25e26-dw2-biblioteca\\PUNTODEVENTA\\PUNTODEVENTA.csproj",
+  "projectFilePath": "C:\\DesarrolloWeb2\\Biblioteca\\PUNTODEVENTA\\PUNTODEVENTA.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\mario\\.nuget\\packages\\microsoft.data.sqlite.core\\8.0.19\\microsoft.data.sqlite.core.8.0.19.nupkg.sha512",
     "C:\\Users\\mario\\.nuget\\packages\\microsoft.entityframeworkcore\\8.0.19\\microsoft.entityframeworkcore.8.0.19.nupkg.sha512",

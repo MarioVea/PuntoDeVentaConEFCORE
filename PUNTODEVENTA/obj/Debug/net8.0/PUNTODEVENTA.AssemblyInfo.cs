@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PUNTODEVENTA")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a9d100c6faec72e7646cbb84936819f0dafb85f5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0a4431a8804285983d6b377d80cb72a97276844d")]
 [assembly: System.Reflection.AssemblyProductAttribute("PUNTODEVENTA")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PUNTODEVENTA")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
